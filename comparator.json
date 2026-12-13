@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OeisA224.conjecture.variants.finite_composite_solutions",
+    "OeisA224.finite_fixed_count",
+    "OeisA224.finite_fixed_count_iff",
+    "OeisA224.finite_fixed_support"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "external_kernels": {
+    "con-ron": ["con-ron"],
+    "nanoda": ["nanoda_bin"]
+  }
+}

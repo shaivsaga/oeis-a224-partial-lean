@@ -1,0 +1,18 @@
+OEIS A000224. Partial results on Ordowski's congruence
+Copyright 2026 Markus Pattung
+
+The Lean definition of the square count is reproduced from
+FormalConjectures/OEIS/224.lean, copyright 2026 The Formal Conjectures Authors,
+under the Apache License, Version 2.0. The two variant statements follow the
+proposed additions to that file in pull request 8773.
+
+https://github.com/google-deepmind/formal-conjectures/blob/339eb89fa3ccad70e71e864ec31b33ec5810345e/FormalConjectures/OEIS/224.lean
+https://github.com/google-deepmind/formal-conjectures/pull/8773
+
+The sequence definition and Thomas Ordowski's conjecture of June 8, 2017
+are attributed to The On-Line Encyclopedia of Integer Sequences, A000224.
+OEIS entries are licensed under Creative Commons Attribution-ShareAlike 4.0
+International.
+
+https://oeis.org/A000224
+https://creativecommons.org/licenses/by-sa/4.0/

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "OmegaTwoChallenge",
+  "solution_module": "OmegaTwoSolution",
+  "theorem_names": [
+    "OeisA224.conjecture.variants.at_most_two_prime_factors"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "external_kernels": {
+    "con-ron": ["con-ron"],
+    "nanoda": ["nanoda_bin"]
+  }
+}

@@ -1,0 +1,37 @@
+name = "oeis_a224_partial_lean"
+version = "0.1.0"
+defaultTargets = ["Challenge", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "SquareCounts"
+
+[[lean_lib]]
+name = "RatioLimits"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "OmegaTwo"
+
+[[lean_lib]]
+name = "PrimeCases"
+
+[[lean_lib]]
+name = "OmegaTwoChallenge"
+
+[[lean_lib]]
+name = "OmegaTwoSolution"

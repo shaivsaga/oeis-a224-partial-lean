@@ -1,0 +1,128 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "OEIS A000224. Finiteness and the two-prime case of Ordowski's conjecture"
+  author: "Markus Pattung"
+  authors:
+    - "Markus Pattung"
+  responsible_maintainers:
+    - "Markus Pattung"
+  license: "Apache-2.0"
+  description: >-
+    Lean 4.35.0 and Mathlib formalization draft on the number a(n) of square residues
+    modulo n. The main target concerns composite solutions to Ordowski's congruence
+    with at most k distinct prime factors. A separate target treats numbers with at
+    most two distinct prime factors.
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11A07"
+    - "11A41"
+    - "11B83"
+
+sources:
+  - title: "A000224. Number of squares modulo n"
+    id: "https://oeis.org/A000224"
+    type: "web discussion"
+    location: "Thomas Ordowski's conjecture of June 8, 2017"
+    contributors:
+      - name: "Thomas Ordowski"
+        role: "conjecture contributor"
+    relationship: "adapts"
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "not-contacted"
+    note: >-
+      The unrestricted converse remains open. This project treats restricted
+      domains and finiteness of composite exceptions.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/339eb89fa3ccad70e71e864ec31b33ec5810345e/FormalConjectures/OEIS/224.lean"
+    relationship: "builds-on"
+    note: "Source of the definition OeisA224.a and the congruence."
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/8773"
+    relationship: "adapts"
+    note: >-
+      The two variant statements match the proposed Lean statements at head
+      5b3743378e0946bc89a069e4dc747243f7c6b995. The pull request links to
+      mathematical proofs and a finite verifier. Its Lean file leaves both
+      variants open. This draft uses an ultrafilter argument and a separate
+      interval certificate for two distinct odd prime factors.
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/10262"
+    relationship: "independent"
+    note: "Related work on repeated squares and the lower bound for the quotient."
+
+status:
+  scope: >-
+    Source draft pending Lean elaboration, axiom inspection, statement comparison
+    and independent kernel verification. The first target bounds the distinct
+    prime count, allowing arbitrary exponents. The count-one case is restricted
+    to composites because every odd prime is a solution. The fixed finite-set
+    result includes prime solutions. The optional certificate gives a separate
+    route to the complete at-most-two-prime-factors variant.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "OeisA224.conjecture.variants.finite_composite_solutions"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+    - declaration: "OeisA224.finite_fixed_count"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+    - declaration: "OeisA224.finite_fixed_count_iff"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+    - declaration: "OeisA224.finite_fixed_support"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+    - declaration: "OeisA224.omega_two"
+      file: "OmegaTwo.lean"
+    - declaration: "OeisA224.conjecture.variants.at_most_two_prime_factors"
+      file: "OmegaTwoSolution.lean"
+      comparator_config: "comparator-omega-two.json"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Human-directed AI-assisted Lean formalization"
+      tool_setup: >-
+        Pinned Lean and Mathlib v4.35.0, with two sandboxed Lake Comparator
+        configurations requesting Lean's kernel, con-ron and nanoda.
+      prompting_notes: >-
+        Use the prime-power formula and multiplicativity to show positive
+        rational limits for the square density. Compress the two-prime search
+        using rational intervals, bisection, and infinite exponent tails.
+  notes: >-
+    An independent arithmetic replay checks the search parameters. Only kernel
+    validation of the Lean source can establish the formal claims.
+
+fidelity:
+  divergences: >-
+    The definition of a(n) follows Formal Conjectures at the pinned revision.
+    The principal statements are the bounded-support and at-most-two variants
+    in pull request 8773. Neither is the unrestricted conjecture.
+
+review:
+  status: "draft"
+  notes: >-
+    Static source and arithmetic checks only. The two comparator configurations
+    permit propext, Classical.choice and Quot.sound. No verification verdict
+    has been recorded.
+
+alignment:
+  namespace: "OeisA224"
+  statements:
+    - source: "Formal Conjectures pull request 8773, bounded support"
+      lean: "OeisA224.conjecture.variants.finite_composite_solutions"
+      module: "Challenge / Solution"
+      status: "draft"
+    - source: "Formal Conjectures pull request 8773, at most two prime factors"
+      lean: "OeisA224.conjecture.variants.at_most_two_prime_factors"
+      module: "OmegaTwoChallenge / OmegaTwoSolution"
+      status: "draft"
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, OEIS A000224 and the Formal Conjectures problem
+  statement. See NOTICE for attribution.
