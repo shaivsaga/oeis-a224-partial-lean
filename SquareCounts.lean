@@ -44,7 +44,7 @@ lemma square_modEq_one_iff_odd_and_dvd (n : ℕ) (hn : 1 < n) :
     cases n with
     | zero => omega
     | succ k =>
-      norm_num
+      simp only [Nat.succ_eq_add_one, Nat.add_sub_cancel]
       ring
   have hd : (1 ≡ n ^ 2 [MOD a n * (a n - 1)]) ↔
       a n * (a n - 1) ∣ (n - 1) * (n + 1) := by
@@ -368,7 +368,7 @@ lemma a_mul_of_coprime (u v : ℕ) (hu : 0 < u) (hv : 0 < v)
       · intro hz
         obtain ⟨x, hx, heq⟩ := Finset.mem_image.mp hz
         refine ⟨(x : ZMod n), ?_⟩
-        apply ZMod.val_injective
+        apply ZMod.val_injective n
         rw [ZMod.val_mul, ZMod.val_natCast, Nat.mod_eq_of_lt (Finset.mem_range.mp hx)]
         exact heq.symm
       · rintro ⟨y, rfl⟩

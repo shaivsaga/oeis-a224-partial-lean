@@ -52,7 +52,7 @@ lemma odd_prime_power_dvd_iff (p e : ℕ) (hp : p.Prime) (ho : Odd p)
       have hpa : p ∣ 2 * (p + 1) * (a (p ^ e) - 1) := by
         refine ⟨p ^ e - 1, ?_⟩
         have hmul : p * (p ^ e - 1) + p = p ^ e * p := by
-          rw [hdec p _ (by omega), Nat.mul_comm]
+          rw [hdec p (p ^ e) hpn.le, Nat.mul_comm]
         omega
       have hnot : ¬ p ∣ 1 := by
         intro h
@@ -89,7 +89,7 @@ lemma odd_prime_power_dvd_iff (p e : ℕ) (hp : p.Prime) (ho : Odd p)
           ring
       have hx : (p ^ e - 1) * (p ^ e + 1) + 1 =
           (a (p ^ e) - 1) * (2 * (p + 1) * p ^ (e - 1)) + p ^ (e - 1) := by
-        rw [hdiff _ (by omega), ← hpow, ← hrel]
+        rw [hdiff (p ^ e) hpn.le, ← hpow, ← hrel]
         ring
       have hsmall : a (p ^ e) - 1 ∣ p ^ (e - 1) - 1 := by
         have ht := Nat.dvd_sub hm (dvd_mul_right (a (p ^ e) - 1)
