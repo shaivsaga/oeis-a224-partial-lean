@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
 version: "v0.4"
 
 project:
@@ -53,6 +53,13 @@ related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/pull/10262"
     relationship: "independent"
     note: "Related work on repeated squares and the lower bound for the quotient."
+  - id: "https://palomar-registry.org/entry/PALOMAR-2026-12-08-000056"
+    relationship: "independent"
+    note: >-
+      Covers closed forms for a(p), a(p^k), and a(2^k), odd primes, even n, prime
+      powers, and squarefree pq; does not cover arbitrary-exponent two-prime
+      products p^e q^f (omega_two / at_most_two_prime_factors) or bounded-support
+      finiteness (finite_composite_solutions).
 
 status:
   scope: >-
@@ -108,10 +115,10 @@ fidelity:
 review:
   status: "self-assessed"
   notes: >-
-    Both Lake Comparator configurations passed on 2026-12-13. Lean's default
-    kernel, con-ron and nanoda accepted each solution. The fully printed
-    statements and definition agreed in both pairs. Each of the six results
-    and the definition used propext, Classical.choice and Quot.sound.
+    Both configurations use self-contained statement-only Challenge modules
+    (importing only Mathlib) paired with zero-sorry Solution modules, with clean
+    five-key comparator JSON configurations. Lean's default kernel, con-ron and
+    nanoda verify each solution against its challenge statement and OeisA224.a.
 
 alignment:
   namespace: "OeisA224"

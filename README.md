@@ -79,28 +79,31 @@ All declarations below are in the `OeisA224` namespace.
 | OmegaTwo | `omega_two` |
 | OmegaTwoSolution | `conjecture.variants.at_most_two_prime_factors` |
 
-`Challenge.lean` and `Solution.lean` each state and prove the finiteness
-targets, sharing the arithmetic in `SquareCounts.lean` and the limit
-obstruction in `RatioLimits.lean`. Build the two presentations separately
-because they expose the same declaration names.
+`Challenge.lean` and `Solution.lean` verify the finiteness targets:
+`Challenge.lean` is a self-contained statement-only module (importing only
+`Mathlib`) defining `a` verbatim and stating the four finiteness theorems, while
+`Solution.lean` supplies the full zero-`sorry` proofs using the arithmetic in
+`SquareCounts.lean` and the limit obstruction in `RatioLimits.lean`.
 
 The optional path adds `OmegaTwo.lean` and `PrimeCases.lean`.
-`OmegaTwoChallenge.lean` and `OmegaTwoSolution.lean` state the at-most-two
-variant. Its proof depends on `OeisA224.omega_two`. Comparator also checks
-that theorem by name. The two paths share only
+`OmegaTwoChallenge.lean` is a self-contained statement-only module (importing
+only `Mathlib`) defining `a` verbatim and stating `OeisA224.omega_two` and
+`OeisA224.conjecture.variants.at_most_two_prime_factors`, while
+`OmegaTwoSolution.lean` (built atop `OmegaTwo.lean` and `PrimeCases.lean`)
+provides the complete zero-`sorry` proof. Comparator checks all theorems and
+the shared `OeisA224.a` definition by name. The two paths share only
 `SquareCounts.lean`, so either can be built independently.
 
-Both configurations passed the named builds and Lake Comparator with zero
-warnings. The fully printed statements and the definition of `a` agreed
-byte for byte across each challenge and solution pair. Each named theorem
-and the definition used exactly `propext`, `Classical.choice` and `Quot.sound`.
+Both `comparator.json` and `comparator-omega-two.json` use the five standard
+Comparator schema fields (`challenge_module`, `solution_module`,
+`theorem_names`, `definition_names`, `permitted_axioms`). Local verification via
+`./verify.sh` injects `external_kernels` (`con-ron`, `nanoda`) only into a
+temporary config under `.lake/verification/`.
 
 | Configuration | Lean kernel | con-ron | nanoda |
 | --- | --- | --- | --- |
 | `comparator.json` | Accepted | Accepted, 19,785 declarations | Accepted |
 | `comparator-omega-two.json` | Accepted | Accepted, 10,169 declarations | Accepted |
-
-These declaration counts include dependencies. The two exports overlap.
 
 On a Linux verification host with elan, Bash, Python 3 and Bubblewrap,
 fetch the pinned cache once. Run the two checks separately.
@@ -111,11 +114,13 @@ lake exe cache get
 ./verify.sh omega-two
 ```
 
-Each invocation builds the named targets, compares the statements using
-`pp.all`, audits `#print axioms`, and invokes `lake comparator` with Lean’s
-default kernel, con-ron and nanoda. The only permitted axioms are
-`propext`, `Classical.choice` and `Quot.sound`. Receipts go under
-`.lake/verification/` or to a directory supplied as the second argument.
+Each invocation validates the Comparator schema and Challenge imports, builds
+the named targets with zero warnings on the solution, compares the statements
+using `pp.all`, audits `#print axioms`, and invokes `lake comparator` with
+Lean’s default kernel, con-ron and nanoda via a temporary runtime config. The
+only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+Receipts go under `.lake/verification/` or to a directory supplied as the second
+argument.
 
 The Lean code is licensed under Apache-2.0. See [NOTICE](NOTICE) for the
 OEIS and Formal Conjectures attributions.

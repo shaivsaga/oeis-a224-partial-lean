@@ -8,9 +8,5 @@
     "OeisA224.finite_fixed_support"
   ],
   "definition_names": ["OeisA224.a"],
-  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
-  "external_kernels": {
-    "con-ron": ["con-ron"],
-    "nanoda": ["nanoda_bin"]
-  }
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
 }

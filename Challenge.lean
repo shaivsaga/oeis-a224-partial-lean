@@ -5,73 +5,55 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import RatioLimits
+public import Mathlib
 
 /-!
-# OEIS A000224. Finiteness statements
+# OEIS A000224. Finiteness statements (Challenge)
 
-The first statement is the bounded-support variant in Formal Conjectures
-pull request 8773. The remaining statements isolate a fixed count and a
-fixed set of allowed primes. The definition of `a` is in `SquareCounts`.
-
-The challenge has proofs of its own. Its first proof enumerates an infinite
-subset by an embedding of ℕ and applies the common limit obstruction.
+Self-contained statement-only module reproducing `OeisA224.a` from
+`FormalConjectures/OEIS/224.lean` and the bounded-support finiteness statements
+matching `Solution.lean`. All proofs live in `Solution.lean` and its helper
+modules.
 -/
 
-public section
+@[expose] public section
 
 open Filter
 
 namespace OeisA224
 
+/-- The number of squares modulo $n$. -/
+def a (n : ℕ) : ℕ :=
+  if n = 0 then 1
+  else
+    Finset.card ((Finset.range n).image (fun k : ℕ => k ^ 2 % n))
+
+/-- The bounded-support statement from Formal Conjectures pull request 8773.
+The congruence itself excludes even numbers. -/
 theorem conjecture.variants.finite_composite_solutions (k : ℕ) :
     {n : ℕ | 1 < n ∧ ¬ n.Prime ∧ n.primeFactors.card ≤ k ∧
       n ^ 2 ≡ 1 [MOD a n * (a n - 1)]}.Finite := by
-  let S := {n : ℕ | 1 < n ∧ ¬ n.Prime ∧ n.primeFactors.card ≤ k ∧
-    n ^ 2 ≡ 1 [MOD a n * (a n - 1)]}
-  change S.Finite
-  by_contra hs
-  let E := Set.Infinite.natEmbedding S hs
-  let f : ℕ → ℕ := fun i => (E i).val
-  have hf : Function.Injective f := fun _ _ h => E.injective (Subtype.ext h)
-  exact no_unbounded_family (hyperfilter ℕ) f k
-    (hf.nat_tendsto_atTop.mono_left Nat.hyperfilter_le_atTop)
-    (fun i => (E i).property.1) (fun i => (E i).property.2.1)
-    (fun i => (E i).property.2.2.1) (fun i => (E i).property.2.2.2)
+  sorry
 
+/-- At any fixed count of distinct prime factors, the composite exceptions
+among odd numbers form a finite set. -/
 theorem finite_fixed_count (d : ℕ) :
     {n : ℕ | 1 < n ∧ Odd n ∧ ¬ n.Prime ∧ n.primeFactors.card = d ∧
       n ^ 2 ≡ 1 [MOD a n * (a n - 1)]}.Finite := by
-  apply (conjecture.variants.finite_composite_solutions d).subset
-  rintro n ⟨hn, _, hc, hd, h⟩
-  exact ⟨hn, hc, hd.le, h⟩
+  sorry
 
+/-- With prime solutions included, the exact finiteness criterion is that the
+count differ from one. This also allows the unit when the count is zero. -/
 theorem finite_fixed_count_iff (d : ℕ) :
     {n : ℕ | Odd n ∧ n.primeFactors.card = d ∧
       n ^ 2 ≡ 1 [MOD a n * (a n - 1)]}.Finite ↔ d ≠ 1 := by
-  constructor
-  · intro hf he
-    subst d
-    exact infinite_fixed_count_one hf
-  · intro hd
-    apply ((Set.finite_le_nat 1).union (finite_fixed_count d)).subset
-    rintro n ⟨ho, hf, h⟩
-    rcases le_or_gt n 1 with hn | hn
-    · exact Or.inl hn
-    · refine Or.inr ⟨hn, ho, ?_, hf, h⟩
-      intro hp
-      exact hd (by rw [← hf, hp.primeFactors, Finset.card_singleton])
+  sorry
 
+/-- If all prime divisors lie in a given finite set, even the prime
+solutions can be included. The support may be a proper subset of `s`. -/
 theorem finite_fixed_support (s : Finset ℕ) :
     {n : ℕ | Odd n ∧ n.primeFactors ⊆ s ∧
       n ^ 2 ≡ 1 [MOD a n * (a n - 1)]}.Finite := by
-  apply (((Set.finite_le_nat 1).union s.finite_toSet).union
-    (conjecture.variants.finite_composite_solutions s.card)).subset
-  rintro n ⟨_, hs, h⟩
-  rcases le_or_gt n 1 with hn | hn
-  · exact Or.inl (Or.inl hn)
-  by_cases hp : n.Prime
-  · exact Or.inl (Or.inr (hs hp.mem_primeFactors_self))
-  · exact Or.inr ⟨hn, hp, Finset.card_le_card hs, h⟩
+  sorry
 
 end OeisA224
