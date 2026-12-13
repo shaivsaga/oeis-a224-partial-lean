@@ -48,7 +48,7 @@ lemma odd_prime_power_dvd_iff (p e : ℕ) (hp : p.Prime) (ho : Odd p)
       rw [hdec _ _ ha, hct]
     by_cases hev : e % 2 = 0
     · exfalso
-      rw [if_pos hev, pow_succ] at hsub
+      rw [ite_eq_left hev, pow_succ] at hsub
       have hpa : p ∣ 2 * (p + 1) * (a (p ^ e) - 1) := by
         refine ⟨p ^ e - 1, ?_⟩
         have hmul : p * (p ^ e - 1) + p = p ^ e * p := by
@@ -74,7 +74,7 @@ lemma odd_prime_power_dvd_iff (p e : ℕ) (hp : p.Prime) (ho : Odd p)
       · apply hsucc (p ^ e - 1) h
         rwa [Nat.sub_add_cancel (by omega : 1 ≤ p ^ e)]
       · exact hsucc _ hpe h
-    · rw [if_neg hev] at hsub
+    · rw [ite_eq_right hev] at hsub
       by_contra hne
       have he2 : 2 ≤ e := by omega
       have hrel : 2 * (p + 1) * (a (p ^ e) - 1) + 1 = p ^ (e + 1) := by
@@ -85,7 +85,7 @@ lemma odd_prime_power_dvd_iff (p e : ℕ) (hp : p.Prime) (ho : Odd p)
         cases k with
         | zero => omega
         | succ k =>
-          simp only [Nat.succ_eq_add_one, Nat.add_sub_cancel]
+          simp only [Nat.add_sub_cancel]
           ring
       have hx : (p ^ e - 1) * (p ^ e + 1) + 1 =
           (a (p ^ e) - 1) * (2 * (p + 1) * p ^ (e - 1)) + p ^ (e - 1) := by

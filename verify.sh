@@ -25,6 +25,8 @@ if config["external_kernels"] != {"con-ron": ["con-ron"], "nanoda": ["nanoda_bin
     raise SystemExit("Unexpected kernel configuration")
 if not config["theorem_names"]:
     raise SystemExit("Comparator needs at least one theorem")
+if config["definition_names"] != ["OeisA224.a"]:
+    raise SystemExit("Missing square-count definition")
 print(config["challenge_module"], config["solution_module"], *config["theorem_names"], sep="\n")
 PY
 mapfile -t targets < "$out/targets.txt"
@@ -33,7 +35,6 @@ solution=${targets[1]}
 names=("${targets[@]:2}")
 if [[ $1 == omega-two ]]; then
   lake build OmegaTwo 2>&1 | tee "$out/OmegaTwo.build.log"
-  names+=(OeisA224.omega_two)
 fi
 
 for module in "$challenge" "$solution"; do
@@ -52,9 +53,9 @@ done
 diff -u "$out/$challenge.pp.all" "$out/$solution.pp.all" | tee "$out/statements.diff"
 {
   printf 'import %s\n' "$solution"
-  printf '#print axioms %s\n' "${names[@]}"
+  printf '#print axioms %s\n' "${names[@]}" OeisA224.a
 } | lake env lean --stdin | tee "$out/axioms.txt"
-python3 -B - "$out/axioms.txt" "${names[@]}" <<'PY'
+python3 -B - "$out/axioms.txt" "${names[@]}" OeisA224.a <<'PY'
 from pathlib import Path
 import re
 import sys

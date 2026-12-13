@@ -10,7 +10,7 @@ project:
     - "Markus Pattung"
   license: "Apache-2.0"
   description: >-
-    Lean 4.35.0 and Mathlib formalization draft on the number a(n) of square residues
+    Lean 4.35.0 and Mathlib formalization on the number a(n) of square residues
     modulo n. The main target concerns composite solutions to Ordowski's congruence
     with at most k distinct prime factors. A separate target treats numbers with at
     most two distinct prime factors.
@@ -48,7 +48,7 @@ related_formalizations:
       The two variant statements match the proposed Lean statements at head
       5b3743378e0946bc89a069e4dc747243f7c6b995. The pull request links to
       mathematical proofs and a finite verifier. Its Lean file leaves both
-      variants open. This draft uses an ultrafilter argument and a separate
+      variants open. This project uses an ultrafilter argument and a separate
       interval certificate for two distinct odd prime factors.
   - id: "https://github.com/google-deepmind/formal-conjectures/pull/10262"
     relationship: "independent"
@@ -56,8 +56,8 @@ related_formalizations:
 
 status:
   scope: >-
-    Source draft pending Lean elaboration, axiom inspection, statement comparison
-    and independent kernel verification. The first target bounds the distinct
+    Both configurations passed Lean elaboration, axiom inspection, statement
+    comparison and independent kernel verification. The first target bounds the distinct
     prime count, allowing arbitrary exponents. The count-one case is restricted
     to composites because every odd prime is a solution. The fixed finite-set
     result includes prime solutions. The optional certificate gives a separate
@@ -79,6 +79,7 @@ status:
       comparator_config: "comparator.json"
     - declaration: "OeisA224.omega_two"
       file: "OmegaTwo.lean"
+      comparator_config: "comparator-omega-two.json"
     - declaration: "OeisA224.conjecture.variants.at_most_two_prime_factors"
       file: "OmegaTwoSolution.lean"
       comparator_config: "comparator-omega-two.json"
@@ -89,14 +90,14 @@ automation:
       framework: "Human-directed AI-assisted Lean formalization"
       tool_setup: >-
         Pinned Lean and Mathlib v4.35.0, with two sandboxed Lake Comparator
-        configurations requesting Lean's kernel, con-ron and nanoda.
+        configurations verified with Lean's kernel, con-ron and nanoda.
       prompting_notes: >-
         Use the prime-power formula and multiplicativity to show positive
         rational limits for the square density. Compress the two-prime search
         using rational intervals, bisection, and infinite exponent tails.
   notes: >-
-    An independent arithmetic replay checks the search parameters. Only kernel
-    validation of the Lean source can establish the formal claims.
+    An independent arithmetic replay checks the search parameters. The Lean
+    proof uses kernel reduction and soundness lemmas for the interval tests.
 
 fidelity:
   divergences: >-
@@ -105,11 +106,12 @@ fidelity:
     in pull request 8773. Neither is the unrestricted conjecture.
 
 review:
-  status: "draft"
+  status: "self-assessed"
   notes: >-
-    Static source and arithmetic checks only. The two comparator configurations
-    permit propext, Classical.choice and Quot.sound. No verification verdict
-    has been recorded.
+    Both Lake Comparator configurations passed on 2026-12-13. Lean's default
+    kernel, con-ron and nanoda accepted each solution. The fully printed
+    statements and definition agreed in both pairs. Each of the six results
+    and the definition used propext, Classical.choice and Quot.sound.
 
 alignment:
   namespace: "OeisA224"
@@ -117,11 +119,11 @@ alignment:
     - source: "Formal Conjectures pull request 8773, bounded support"
       lean: "OeisA224.conjecture.variants.finite_composite_solutions"
       module: "Challenge / Solution"
-      status: "draft"
+      status: "proved"
     - source: "Formal Conjectures pull request 8773, at most two prime factors"
       lean: "OeisA224.conjecture.variants.at_most_two_prime_factors"
       module: "OmegaTwoChallenge / OmegaTwoSolution"
-      status: "draft"
+      status: "proved"
 
 acknowledgements: >-
   Built on Lean 4, Mathlib, OEIS A000224 and the Formal Conjectures problem

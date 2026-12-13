@@ -44,7 +44,7 @@ lemma square_modEq_one_iff_odd_and_dvd (n : ℕ) (hn : 1 < n) :
     cases n with
     | zero => omega
     | succ k =>
-      simp only [Nat.succ_eq_add_one, Nat.add_sub_cancel]
+      simp only [Nat.add_sub_cancel]
       ring
   have hd : (1 ≡ n ^ 2 [MOD a n * (a n - 1)]) ↔
       a n * (a n - 1) ∣ (n - 1) * (n + 1) := by
@@ -124,7 +124,8 @@ lemma odd_prime_power_count (p e : ℕ) (hp : p.Prime) (ho : Odd p)
           refine Finset.mem_image.mpr ⟨p * x, ?_, hmul x⟩
           exact Finset.mem_image.mpr ⟨x, Finset.mem_range.mpr
             (lt_of_lt_of_le (Finset.mem_range.mp hx) hmono), rfl⟩
-      rw [himg, Finset.card_image_of_injective _ hg] <;> rfl
+      rw [himg, Finset.card_image_of_injective _ hg]
+      rfl
   -- The units have exactly two square roots per square, related by reflection.
   have hrec (k : ℕ) : 2 * (R (p ^ (k + 1))).card + p ^ k =
       p ^ (k + 1) + 2 * (R (p ^ (k - 1))).card := by
@@ -319,7 +320,9 @@ lemma odd_prime_power_count (p e : ℕ) (hp : p.Prime) (ho : Odd p)
     induction j using Nat.strong_induction_on with
     | h j ih =>
       cases j with
-      | zero => simp [R, Finset.range_one] <;> ring
+      | zero =>
+        simp [R, Finset.range_one]
+        ring
       | succ k =>
         have hs := congrArg (fun t : ℕ => (p + 1) * t) (hrec k)
         have hr := ih (k - 1) (by omega)
@@ -329,9 +332,9 @@ lemma odd_prime_power_count (p e : ℕ) (hp : p.Prime) (ho : Odd p)
           nlinarith only [hs, hr]
         | succ i =>
           have hi : (i + 1 + 1) % 2 = i % 2 := by omega
-          simp only [Nat.succ_eq_add_one, Nat.add_sub_cancel, hi, pow_succ] at hs hr ⊢
+          simp only [Nat.add_sub_cancel, hi, pow_succ] at hs hr ⊢
           nlinarith only [hs, hr]
-  simpa only [a, if_neg (pow_ne_zero e hp.ne_zero), R, f, pow_two] using hformula e
+  simpa only [a, ite_eq_right (pow_ne_zero e hp.ne_zero), R, f, pow_two] using hformula e
 
 /-- The exponent-one case has quotient four. -/
 lemma odd_prime_product_dvd (p : ℕ) (hp : p.Prime) (ho : Odd p) :
@@ -352,12 +355,12 @@ lemma a_mul_of_coprime (u v : ℕ) (hu : 0 < u) (hv : 0 < v)
     (hc : Nat.Coprime u v) :
     a (u * v) = a u * a v := by
   classical
-  letI : NeZero u := ⟨hu.ne'⟩
-  letI : NeZero v := ⟨hv.ne'⟩
+  let : NeZero u := ⟨hu.ne'⟩
+  let : NeZero v := ⟨hv.ne'⟩
   let E := ZMod.chineseRemainder hc
   let S (n : ℕ) := {x : ZMod n // IsSquare x}
   have hcount (n : ℕ) (hn : 0 < n) : a n = Nat.card (S n) := by
-    letI : NeZero n := ⟨hn.ne'⟩
+    let : NeZero n := ⟨hn.ne'⟩
     let f (m x : ℕ) := x * x % m
     let R (m : ℕ) := (Finset.range m).image (f m)
     have hval (t : ℕ) (ht : t ∈ R n) : (t : ZMod n).val = t := by
@@ -414,7 +417,7 @@ lemma a_mul_of_coprime (u v : ℕ) (hu : 0 < u) (hv : 0 < v)
 /-! ## The integral quotient cannot be a square -/
 
 lemma a_pos (n : ℕ) (hn : 0 < n) : 0 < a n := by
-  rw [a, if_neg hn.ne']
+  rw [a, ite_eq_right hn.ne']
   exact Finset.card_pos.mpr ⟨0, Finset.mem_image.mpr
     ⟨0, Finset.mem_range.mpr hn, by simp⟩⟩
 
@@ -424,7 +427,7 @@ lemma le_a_sq (n : ℕ) (hn : 1 < n) : n ≤ a n ^ 2 := by
   by_contra! h
   let f := fun x : ℕ => x ^ 2 % n
   have hcard : ((Finset.range n).image f).card = a n := by
-    rw [a, if_neg (by omega : n ≠ 0)]
+    rw [a, ite_eq_right (by omega : n ≠ 0)]
   have hsmall : a n + 1 ≤ n :=
     (Nat.le_self_pow (by decide : (2 : ℕ) ≠ 0) (a n)).trans_lt h
   have hf (x : ℕ) (hx : x ∈ Finset.range (a n + 1)) : f x = x ^ 2 := by
@@ -511,7 +514,7 @@ lemma two_mul_a_le (n : ℕ) (hn : 1 < n) (ho : Odd n) (hc : ¬ n.Prime) :
   have hlt := (Finset.card_le_card hsub).trans_lt hstrict
   have hcard : H.card = n / 2 + 1 := Finset.card_range _
   have ha : ((Finset.range n).image f).card = a n := by
-    rw [a, if_neg (by omega : n ≠ 0)]
+    rw [a, ite_eq_right (by omega : n ≠ 0)]
   rw [hcard, ha] at hlt
   omega
 

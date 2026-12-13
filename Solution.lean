@@ -31,7 +31,7 @@ theorem conjecture.variants.finite_composite_solutions (k : ℕ) :
     n ^ 2 ≡ 1 [MOD a n * (a n - 1)]}
   change S.Finite
   by_contra hS
-  haveI : Infinite S := Set.Infinite.to_subtype hS
+  have : Infinite S := Set.Infinite.to_subtype hS
   have hinj : Function.Injective (fun x : S => x.val) := Subtype.val_injective
   have ht : Tendsto (fun x : S => x.val) (hyperfilter S) atTop := by
     rw [← Nat.cofinite_eq_atTop]

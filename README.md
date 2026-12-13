@@ -1,7 +1,9 @@
 # Square residues and Ordowski’s congruence
 
-**Lean 4.35.0 source draft.** The proofs await elaboration and independent
-kernel verification. The unrestricted conjecture remains open.
+**Verified with Lean 4.35.0, con-ron and nanoda on December 13, 2026.**
+For every fixed bound on the number of distinct prime divisors, there are
+only finitely many composite exceptions. For at most two distinct prime
+divisors there are none. The unrestricted conjecture remains open.
 
 Let $a(n)$ be the number of distinct squares modulo $n$, counting zero.
 Thomas Ordowski conjectured that for $n>1$,
@@ -24,7 +26,7 @@ The two main statements follow the proposed variants in
   restriction can be dropped. At $d=1$ every odd prime is a solution.
 * **Fixed set.** If all prime factors belong to a given finite set, the odd
   solutions form a finite set, including any prime solutions.
-* **Separate two-prime target.** The congruence fails for every $p^e q^f$
+* **Two-prime case.** The congruence fails for every $p^e q^f$
   with distinct odd primes $p,q$ and positive exponents. Together with the
   even and prime-power cases, this gives the full equivalence for at most
   two distinct prime factors.
@@ -59,8 +61,9 @@ $v^2/u^2$ and $Nd^2/(l(Nl-d))$. A Boolean checker prunes intervals with
 no admissible integer, bisects the remaining odd bases, and handles unbounded
 exponents by tail estimates. The Lean source includes a soundness argument
 for each pruning step. Independent exact arithmetic replays of the parameter
-table visited 4,658 intervals and needed 494 direct remainder tests. The
-kernel cost remains unmeasured.
+table visited 4,658 bisection nodes and needed 494 direct remainder tests.
+Lean checks the finite part by kernel reduction. The soundness lemmas
+cover the omitted intervals, exponent tails and unbounded prime ranges.
 
 ## Verification
 
@@ -83,8 +86,21 @@ because they expose the same declaration names.
 
 The optional path adds `OmegaTwo.lean` and `PrimeCases.lean`.
 `OmegaTwoChallenge.lean` and `OmegaTwoSolution.lean` state the at-most-two
-variant. Its proof depends on `OeisA224.omega_two`. The two paths share only
+variant. Its proof depends on `OeisA224.omega_two`. Comparator also checks
+that theorem by name. The two paths share only
 `SquareCounts.lean`, so either can be built independently.
+
+Both configurations passed the named builds and Lake Comparator with zero
+warnings. The fully printed statements and the definition of `a` agreed
+byte for byte across each challenge and solution pair. Each named theorem
+and the definition used exactly `propext`, `Classical.choice` and `Quot.sound`.
+
+| Configuration | Lean kernel | con-ron | nanoda |
+| --- | --- | --- | --- |
+| `comparator.json` | Accepted | Accepted, 19,785 declarations | Accepted |
+| `comparator-omega-two.json` | Accepted | Accepted, 10,169 declarations | Accepted |
+
+These declaration counts include dependencies. The two exports overlap.
 
 On a Linux verification host with elan, Bash, Python 3 and Bubblewrap,
 fetch the pinned cache once. Run the two checks separately.

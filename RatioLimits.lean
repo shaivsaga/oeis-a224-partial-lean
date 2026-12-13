@@ -96,7 +96,8 @@ private lemma mainTerm_limit (U : Ultrafilter ι) (p : ι → ℕ)
     rw [sub_zero] at hlim
     refine hlim.congr fun i => ?_
     change (1 - ((p i : ℚ) + 1)⁻¹) / 2 = (p i : ℚ) / (2 * ((p i : ℚ) + 1))
-    field_simp <;> ring
+    field_simp
+    ring
   · obtain ⟨i, hi, hci⟩ := (hp.and h).exists
     have hc : 0 < c := hci ▸ hi.pos
     refine ⟨mainTerm c, ?_, tendsto_nhds_of_eventually_eq ?_⟩
